@@ -14,5 +14,12 @@ class UsuarioViewModel(private val repository: UsuarioRepository) : ViewModel() 
         viewModelScope.launch{
             _usuarios.value= repository.getAllUsuarios()
         }
+        fun agregarUsuarios(usuario: Usuario) {
+            viewModelScope.launch {
+                repository.addUsuario(usuario)
+            }
+        }
     }
+
+    fun agregarUsuarios(usuario: Usuario) {}
 }
